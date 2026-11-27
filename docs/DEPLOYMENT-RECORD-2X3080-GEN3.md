@@ -121,7 +121,12 @@ path.
 |---|---|---|---|
 | 117 K token cold context (mean of 3) | **3,321 tok/s** | **143.6 tok/s** | 44–67 % |
 | 20 K token | 2,830–3,000 | 112–117 | 70–81 % |
-| short chat | — | 65–93 | — |
+| short chat (1–2 sentences in, 120–140 out) | — | **118–136** | 48–53 % |
+
+> Decode values above are the engine's **pure decode** rate (its `N generated in M ms` line).
+> Short-chat **end-to-end** throughput — completion tokens over wall clock, which includes prefill,
+> thinking and first-token latency — is 39–93 tok/s for the same requests and is not comparable to
+> the decode column. Quoting that as "decode speed" is the mistake this table used to make.
 
 | Resource | Value |
 |---|---|

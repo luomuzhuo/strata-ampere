@@ -35,9 +35,10 @@
 |---|---|---|
 | 117 K token 冷上下文（3 次均值） | **3,321 tok/s** | **143.6 tok/s** |
 | 20 K token | 2,830–3,000 | 112–117 |
-| 短问答 | — | 65–93 |
+| 短问答（1–2 句进、120–140 token 出） | — | **118–136** |
 
 两卡各 19.98 / 20.0 GB，常驻专家 12,784（6,282 + 6,502），冷启约 40 秒。
+短问答的**端到端**速度（含 prefill、思考、首 token）是 39–93 tok/s，那个数与 decode 不同口径，别混着比。
 
 ### 分支
 
@@ -87,9 +88,11 @@ Fixed and verified on 2× modded RTX 3080 20 GB; proposed upstream as
 |---|---|---|
 | 117 K token cold context (mean of 3) | **3,321 tok/s** | **143.6 tok/s** |
 | 20 K token | 2,830–3,000 | 112–117 |
-| short chat | — | 65–93 |
+| short chat (1–2 sentences in, 120–140 out) | — | **118–136** |
 
 Both cards at 19.98 / 20.0 GB, 12,784 resident experts (6,282 + 6,502), cold start ~40 s.
+Short-chat **end-to-end** throughput (including prefill, thinking and first-token latency) is
+39–93 tok/s — a different measure, not comparable to the decode column.
 
 ### Branches
 
